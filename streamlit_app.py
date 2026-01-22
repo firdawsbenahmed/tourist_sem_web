@@ -1,12 +1,10 @@
 import streamlit as st
 import pandas as pd
-import plotly.express as px
 from rdflib import Graph, Namespace
-import json
 
 st.set_page_config(
-    page_title="🌍 Knowledge Graph e-Tourisme",
-    page_icon="🏨",
+    page_title="🏨 e-Tourisme KG",
+    page_icon="🌍",
     layout="wide"
 )
 
@@ -14,407 +12,300 @@ st.set_page_config(
 @st.cache_resource
 def load_kg():
     g = Graph()
-    g.parse("kg_complet.ttl", format="turtle")
+    try:
+        g.parse("kg_complet.ttl", format="turtle")
+        st.sidebar.success("✅ KG chargé")
+    except Exception as e:
+        st.sidebar.warning(f"⚠️ Erreur: {str(e)[:50]}...")
     return g
 
 g = load_kg()
 ET = Namespace("http://www.example.org/etourism#")
 
-# Sidebar
-st.sidebar.title("🔧 Navigation")
+# Navigation
+st.sidebar.title("🌍 Navigation")
 page = st.sidebar.radio(
-    "Choisir une section :",
-    ["🏠 Accueil", "🗺️ Carte Interactive", "🏨 Hébergements", "🗼 Sites Touristiques", 
-     "🍽️ Restaurants", "📊 Statistiques", "🔍 Requêtes SPARQL"]
+    "Choisir une page :",
+    ["🏠 Accueil", "🗺️ Pays & Villes", "🏨 Hôtels & Prix", "🔍 SPARQL"]
 )
 
-# Page Accueil
+# Page 1: Accueil
 if page == "🏠 Accueil":
-    st.title("🌍 Knowledge Graph e-Tourisme Sémantique")
-    st.markdown("""
-    ### Un site web sémantique basé sur RDF/OWL/SPARQL
+    st.title("🏨 Knowledge Graph e-Tourisme")
     
-    Ce projet démontre l'utilisation des **Knowledge Graphs** et du **Web Sémantique**
-    dans le domaine du e-tourisme.
+    st.markdown("""
+    ### Site web sémantique basé sur RDF/SPARQL
     
     **Données disponibles :**
-    - 🇫🇷 **7 pays** (France, Espagne, Italie, etc.)
-    - 🏙️ **9 villes** (Paris, Londres, Tokyo, etc.)
-    - 🗼 **9 sites touristiques** (Tour Eiffel, Louvre, Colisée, etc.)
-    - 🏨 **9 hôtels** avec prix et évaluations
-    - 🍽️ **5 restaurants** par spécialités culinaires
+    - 🌍 **Pays** avec leurs informations
+    - 🏙️ **Villes** avec localisation
+    - 🏨 **Hôtels** avec prix et détails
+    - 💰 **Prix** par nuit pour chaque hôtel
     
     **Technologies utilisées :**
     - RDF (Resource Description Framework)
-    - OWL (Web Ontology Language) 
+    - OWL (Web Ontology Language)
     - SPARQL (Query Language)
-    - Turtle (.ttl) pour la sérialisation
+    - Streamlit pour l'interface
     """)
     
-    # Afficher quelques stats
-    col1, col2, col3, col4 = st.columns(4)
-    with col1:
-        st.metric("Triplets RDF", len(g))
-    with col2:
-        st.metric("Pays", 7)
-    with col3:
-        st.metric("Villes", 9)
-    with col4:
-        st.metric("Sites touristiques", 9)
+    # Statistiques rapides
+    if len(g) > 0:
+        st.info(f"📊 **{len(g)}** triplets RDF chargés")
 
-# Page Carte Interactive
-elif page == "🗺️ Carte Interactive":
-    st.title("🗺️ Carte Interactive des Lieux Touristiques")
+# Page 2: Pays & Villes
+elif page == "🗺️ Pays & Villes":
+    st.title("🗺️ Pays et Villes")
     
-    # Requête pour les lieux avec coordonnées
-    query = """
+    # Afficher les pays
+    st.subheader("🌍 Liste des pays")
+    
+    # REQUÊTE CORRIGÉE - pas de virgule à la fin
+    query_countries = """
     PREFIX et: <http://www.example.org/etourism#>
-    SELECT ?name ?type ?lat ?lon ?cityName WHERE {
-        ?place a ?type ;
-               et:name ?name ;
-               et:latitude ?lat ;
-               et:longitude ?lon ;
-               et:locatedIn ?city .
-        ?city et:name ?cityName .
-        FILTER(?type IN (et:Hotel, et:TouristicSite, et:Restaurant))
+    SELECT ?country ?name WHERE {
+        ?country a et:Country .
+        ?country et:name ?name .
     }
+    ORDER BY ?name
     """
     
-    results = []
-    for row in g.query(query):
-        type_str = str(row.type).split("#")[-1]
-        results.append({
-            "name": str(row.name),
-            "type": type_str,
-            "lat": float(row.lat),
-            "lon": float(row.lon),
-            "city": str(row.cityName)
-        })
+    try:
+        countries = []
+        for row in g.query(query_countries):
+            countries.append({
+                "Pays": str(row.name),
+                "URI": str(row.country).split("#")[-1]
+            })
+        
+        if countries:
+            df_countries = pd.DataFrame(countries)
+            st.dataframe(df_countries[["Pays"]], use_container_width=True)
+        else:
+            st.warning("Aucun pays trouvé dans le KG")
+    except Exception as e:
+        st.error(f"Erreur requête pays: {str(e)}")
     
-    if results:
-        df = pd.DataFrame(results)
+    # Afficher les villes
+    st.subheader("🏙️ Liste des villes")
+    
+    # REQUÊTE CORRIGÉE - syntaxe SPARQL propre
+    query_cities = """
+    PREFIX et: <http://www.example.org/etourism#>
+    SELECT ?city ?cityName ?countryName WHERE {
+        ?city a et:City .
+        ?city et:name ?cityName .
+        ?city et:locatedIn ?country .
+        ?country et:name ?countryName .
+    }
+    ORDER BY ?countryName ?cityName
+    """
+    
+    try:
+        cities = []
+        for row in g.query(query_cities):
+            cities.append({
+                "Ville": str(row.cityName),
+                "Pays": str(row.countryName),
+                "URI": str(row.city).split("#")[-1]
+            })
         
-        # Carte Plotly
-        fig = px.scatter_mapbox(
-            df,
-            lat="lat",
-            lon="lon",
-            hover_name="name",
-            hover_data=["type", "city"],
-            color="type",
-            zoom=3,
-            height=600,
-            title="Carte des lieux touristiques"
-        )
-        fig.update_layout(mapbox_style="open-street-map")
-        st.plotly_chart(fig, use_container_width=True)
-        
-        # Tableau des données
-        st.subheader("📋 Données détaillées")
-        st.dataframe(df)
+        if cities:
+            df_cities = pd.DataFrame(cities)
+            st.dataframe(df_cities[["Ville", "Pays"]], use_container_width=True)
+        else:
+            st.warning("Aucune ville trouvée dans le KG")
+    except Exception as e:
+        st.error(f"Erreur requête villes: {str(e)}")
 
-# Page Hébergements
-elif page == "🏨 Hébergements":
-    st.title("🏨 Recherche d'Hébergements")
+# Page 3: Hôtels & Prix
+elif page == "🏨 Hôtels & Prix":
+    st.title("🏨 Hôtels et Prix")
     
+    # Filtres
     col1, col2 = st.columns(2)
     with col1:
-        min_price = st.slider("Prix minimum (€)", 0, 500, 0)
+        min_price = st.number_input("Prix minimum (€)", 0, 1000, 0)
     with col2:
-        max_price = st.slider("Prix maximum (€)", 0, 500, 500)
+        max_price = st.number_input("Prix maximum (€)", 0, 1000, 500)
     
-    min_rating = st.slider("Rating minimum", 0.0, 5.0, 3.0, 0.1)
-    
-    query = f"""
+    # REQUÊTE CORRIGÉE
+    query_hotels = f"""
     PREFIX et: <http://www.example.org/etourism#>
     SELECT ?hotel ?name ?price ?rating ?cityName ?capacity WHERE {{
-        ?hotel a et:Hotel ;
-               et:name ?name ;
-               et:pricePerNight ?price ;
-               et:rating ?rating ;
-               et:capacity ?capacity ;
-               et:locatedIn ?city .
+        ?hotel a et:Hotel .
+        ?hotel et:name ?name .
+        ?hotel et:pricePerNight ?price .
+        ?hotel et:rating ?rating .
+        ?hotel et:capacity ?capacity .
+        ?hotel et:locatedIn ?city .
         ?city et:name ?cityName .
-        FILTER(?price >= {min_price} && ?price <= {max_price} && ?rating >= {min_rating})
+        FILTER(?price >= {min_price} && ?price <= {max_price})
     }}
     ORDER BY ?price
     """
     
-    results = []
-    for row in g.query(query):
-        results.append({
-            "Hôtel": str(row.name),
-            "Ville": str(row.cityName),
-            "Prix/nuit (€)": float(row.price),
-            "Rating": float(row.rating),
-            "Capacité": int(row.capacity)
-        })
-    
-    if results:
-        df = pd.DataFrame(results)
-        
-        # Graphique des prix par ville
-        fig = px.bar(df, x="Ville", y="Prix/nuit (€)", color="Rating",
-                    hover_data=["Hôtel"],
-                    title="Prix des hôtels par ville")
-        st.plotly_chart(fig, use_container_width=True)
-        
-        # Tableau des résultats
-        st.dataframe(df.sort_values("Prix/nuit (€)"))
-    else:
-        st.warning("Aucun hôtel trouvé avec ces critères.")
-
-# Page Sites Touristiques
-elif page == "🗼 Sites Touristiques":
-    st.title("🗼 Sites Touristiques")
-    
-    query = """
-    PREFIX et: <http://www.example.org/etourism#>
-    SELECT ?site ?name ?type ?fee ?hours ?rating ?cityName WHERE {
-        ?site a ?type ;
-              et:name ?name ;
-              et:entranceFee ?fee ;
-              et:openingHours ?hours ;
-              et:rating ?rating ;
-              et:locatedIn ?city .
-        ?city et:name ?cityName .
-        FILTER(?type IN (et:Monument, et:Museum, et:TouristicSite))
-    }
-    ORDER BY DESC(?rating)
-    """
-    
-    results = []
-    for row in g.query(query):
-        type_str = str(row.type).split("#")[-1]
-        results.append({
-            "Site": str(row.name),
-            "Type": type_str,
-            "Ville": str(row.cityName),
-            "Prix entrée (€)": float(row.fee),
-            "Horaires": str(row.hours),
-            "Rating": float(row.rating)
-        })
-    
-    if results:
-        df = pd.DataFrame(results)
-        
-        # Graphique
-        fig = px.scatter(df, x="Prix entrée (€)", y="Rating", 
-                        color="Type", size="Prix entrée (€)",
-                        hover_name="Site", hover_data=["Ville"],
-                        title="Sites touristiques par prix et rating")
-        st.plotly_chart(fig, use_container_width=True)
-        
-        st.dataframe(df)
-
-# Page Restaurants
-elif page == "🍽️ Restaurants":
-    st.title("🍽️ Restaurants par Spécialité")
-    
-    query = """
-    PREFIX et: <http://www.example.org/etourism#>
-    SELECT ?resto ?name ?cuisine ?rating ?cityName WHERE {
-        ?resto a et:Restaurant ;
-               et:name ?name ;
-               et:cuisineType ?cuisine ;
-               et:rating ?rating ;
-               et:locatedIn ?city .
-        ?city et:name ?cityName .
-    }
-    ORDER BY DESC(?rating)
-    """
-    
-    results = []
-    for row in g.query(query):
-        results.append({
-            "Restaurant": str(row.name),
-            "Cuisine": str(row.cuisine),
-            "Ville": str(row.cityName),
-            "Rating": float(row.rating)
-        })
-    
-    if results:
-        df = pd.DataFrame(results)
-        
-        # Graphique
-        fig = px.sunburst(df, path=['Cuisine', 'Ville', 'Restaurant'], 
-                         values=[1]*len(df),
-                         title="Répartition des restaurants par cuisine")
-        st.plotly_chart(fig, use_container_width=True)
-        
-        st.dataframe(df)
-
-# Page Statistiques
-elif page == "📊 Statistiques":
-    st.title("📊 Statistiques du Knowledge Graph")
-    
-    col1, col2 = st.columns(2)
-    
-    with col1:
-        st.subheader("Distribution par type")
-        query_types = """
-        PREFIX et: <http://www.example.org/etourism#>
-        SELECT ?type (COUNT(?place) as ?count) WHERE {
-            ?place a ?type .
-            FILTER(STRSTARTS(STR(?type), "http://www.example.org/etourism#"))
-        }
-        GROUP BY ?type
-        """
-        
-        type_data = []
-        for row in g.query(query_types):
-            type_name = str(row.type).split("#")[-1]
-            type_data.append({
-                "Type": type_name,
-                "Count": int(row["count"])
-
-            })
-        
-        if type_data:
-            df_types = pd.DataFrame(type_data)
-            fig = px.pie(df_types, values='Count', names='Type',
-                        title="Distribution des types d'entités")
-            st.plotly_chart(fig, use_container_width=True)
-    
-    with col2:
-        st.subheader("Prix moyens par ville")
-        query_prices = """
-        PREFIX et: <http://www.example.org/etourism#>
-        SELECT ?cityName (AVG(?price) as ?avgPrice) WHERE {
-            ?hotel a et:Hotel ;
-                   et:pricePerNight ?price ;
-                   et:locatedIn ?city .
-            ?city et:name ?cityName .
-        }
-        GROUP BY ?cityName
-        ORDER BY DESC(?avgPrice)
-        """
-        
-        price_data = []
-        for row in g.query(query_prices):
-            price_data.append({
+    try:
+        hotels = []
+        for row in g.query(query_hotels):
+            hotels.append({
+                "Hôtel": str(row.name),
                 "Ville": str(row.cityName),
-                "Prix moyen (€)": float(row.avgPrice)
+                "Prix/nuit": f"{float(row.price)} €",
+                "Rating": f"{float(row.rating)}/5",
+                "Capacité": int(row.capacity)
             })
         
-        if price_data:
-            df_prices = pd.DataFrame(price_data)
-            fig = px.bar(df_prices, x='Ville', y='Prix moyen (€)',
-                        title="Prix moyen des hôtels par ville")
-            st.plotly_chart(fig, use_container_width=True)
-    
-    # Tableau de bord des requêtes SPARQL fréquentes
-    st.subheader("🔍 Exemples de requêtes SPARQL")
-    
-    example_queries = {
-        "Hôtels à Paris": """
-        SELECT ?hotel ?name ?price WHERE {
-            ?hotel a et:Hotel ;
-                   et:name ?name ;
-                   et:pricePerNight ?price ;
-                   et:locatedIn ?city .
-            ?city et:name "Paris" .
-        }
-        """,
-        "Sites gratuits": """
-        SELECT ?site ?name ?cityName WHERE {
-            ?site a ?type ;
-                  et:name ?name ;
-                  et:entranceFee 0 ;
-                  et:locatedIn ?city .
-            ?city et:name ?cityName .
-        }
-        """,
-        "Restaurants italiens": """
-        SELECT ?resto ?name ?cityName WHERE {
-            ?resto a et:Restaurant ;
-                   et:name ?name ;
-                   et:cuisineType "Italienne" ;
-                   et:locatedIn ?city .
-            ?city et:name ?cityName .
-        }
-        """
-    }
-    
-    for title, query in example_queries.items():
-        with st.expander(f"📋 {title}"):
-            st.code(query, language="sparql")
+        if hotels:
+            st.success(f"✅ {len(hotels)} hôtels trouvés")
+            df_hotels = pd.DataFrame(hotels)
+            st.dataframe(df_hotels, use_container_width=True)
+            
+            # Statistiques simples
+            if len(hotels) > 0:
+                prices = [float(h["Prix/nuit"].replace(" €", "")) for h in hotels]
+                avg_price = sum(prices) / len(prices)
+                
+                col1, col2, col3 = st.columns(3)
+                with col1:
+                    st.metric("Prix moyen", f"{avg_price:.2f} €")
+                with col2:
+                    st.metric("Prix min", f"{min(prices):.2f} €")
+                with col3:
+                    st.metric("Prix max", f"{max(prices):.2f} €")
+        else:
+            st.warning("Aucun hôtel trouvé avec ces critères")
+    except Exception as e:
+        st.error(f"Erreur requête hôtels: {str(e)}")
 
-# Page Requêtes SPARQL
-elif page == "🔍 Requêtes SPARQL":
-    st.title("🔍 Console SPARQL Interactive")
+# Page 5: SPARQL
+elif page == "🔍 SPARQL":
+    st.title("🔍 Console SPARQL")
     
     st.markdown("""
     Exécutez vos propres requêtes SPARQL sur le Knowledge Graph.
-    Utilisez le préfixe `et:` pour `http://www.example.org/etourism#`
+    
+    **Préfixe par défaut :**
+    ```sparql
+    PREFIX et: <http://www.example.org/etourism#>
+    ```
     """)
     
-    # Zone de texte pour la requête
+    # Exemples de requêtes CORRIGÉES
+    examples = {
+        "Tous les hôtels": """
+        PREFIX et: <http://www.example.org/etourism#>
+        SELECT ?hotel ?name ?price ?city WHERE {
+            ?hotel a et:Hotel .
+            ?hotel et:name ?name .
+            ?hotel et:pricePerNight ?price .
+            ?hotel et:locatedIn ?cityURI .
+            ?cityURI et:name ?city .
+        }
+        ORDER BY ?city ?price
+        LIMIT 20""",
+        
+        "Prix moyen par ville": """
+        PREFIX et: <http://www.example.org/etourism#>
+        SELECT ?city (AVG(?price) as ?prixMoyen) WHERE {
+            ?hotel a et:Hotel .
+            ?hotel et:pricePerNight ?price .
+            ?hotel et:locatedIn ?cityURI .
+            ?cityURI et:name ?city .
+        }
+        GROUP BY ?city""",
+        
+        "Hôtels chers (> 200€)": """
+        PREFIX et: <http://www.example.org/etourism#>
+        SELECT ?hotel ?name ?price ?city WHERE {
+            ?hotel a et:Hotel .
+            ?hotel et:name ?name .
+            ?hotel et:pricePerNight ?price .
+            ?hotel et:locatedIn ?cityURI .
+            ?cityURI et:name ?city .
+            FILTER(?price > 200)
+        }
+        ORDER BY DESC(?price)""",
+        
+        "Compter les hôtels par ville": """
+        PREFIX et: <http://www.example.org/etourism#>
+        SELECT ?city (COUNT(?hotel) as ?nombre) WHERE {
+            ?hotel a et:Hotel .
+            ?hotel et:locatedIn ?cityURI .
+            ?cityURI et:name ?city .
+        }
+        GROUP BY ?city"""
+    }
+    
+    # Boutons pour exemples
+    st.subheader("📋 Exemples de requêtes")
+    cols = st.columns(4)
+    for i, (title, query) in enumerate(examples.items()):
+        with cols[i % 4]:
+            if st.button(title, key=f"ex_{i}"):
+                st.session_state.sparql_query = query
+    
+    # Éditeur SPARQL
     default_query = """PREFIX et: <http://www.example.org/etourism#>
-SELECT ?place ?name ?type ?cityName WHERE {
-    ?place a ?type ;
-           et:name ?name ;
-           et:locatedIn ?city .
-    ?city et:name ?cityName .
-    FILTER(STRSTARTS(STR(?type), "http://www.example.org/etourism#"))
+SELECT ?s ?p ?o WHERE {
+    ?s ?p ?o .
 }
-LIMIT 20"""
+LIMIT 10"""
     
-    query_text = st.text_area("Entrez votre requête SPARQL :", 
-                             value=default_query, height=200)
+    query_text = st.text_area(
+        "**Écrivez votre requête SPARQL ici :**",
+        value=st.session_state.get('sparql_query', default_query),
+        height=200
+    )
     
-    if st.button("Exécuter la requête", type="primary"):
+    # Boutons d'action
+    col1, col2 = st.columns(2)
+    with col1:
+        execute = st.button("▶️ Exécuter", type="primary", use_container_width=True)
+    with col2:
+        clear = st.button("🗑️ Effacer", use_container_width=True)
+    
+    if clear:
+        st.session_state.sparql_query = default_query
+        st.rerun()
+    
+    if execute:
         try:
+            # Exécuter la requête
             results = []
             for row in g.query(query_text):
-                # Convertir la ligne en dictionnaire
-                row_dict = {}
+                result = {}
                 for var in row.labels:
-                    value = row[var]
-                    if value:
-                        row_dict[var] = str(value)
-                    else:
-                        row_dict[var] = ""
-                results.append(row_dict)
+                    value = str(row[var]) if row[var] else ""
+                    # Nettoyer les URIs
+                    if value.startswith("http://www.example.org/etourism#"):
+                        value = value.split("#")[-1]
+                    result[var] = value
+                results.append(result)
             
             if results:
-                st.success(f"✅ {len(results)} résultats trouvés")
-                
-                # Convertir en DataFrame
+                st.success(f"✅ {len(results)} résultats")
                 df = pd.DataFrame(results)
-                
-                # Afficher en tableau
                 st.dataframe(df, use_container_width=True)
                 
                 # Option d'export
                 csv = df.to_csv(index=False).encode('utf-8')
                 st.download_button(
-                    label="📥 Télécharger en CSV",
+                    label="📥 Télécharger CSV",
                     data=csv,
-                    file_name="sparql_results.csv",
+                    file_name="resultats_sparql.csv",
                     mime="text/csv"
                 )
             else:
-                st.info("ℹ️ Aucun résultat trouvé pour cette requête.")
+                st.info("✅ Requête exécutée mais aucun résultat")
                 
         except Exception as e:
-            st.error(f"❌ Erreur dans la requête SPARQL : {str(e)}")
+            st.error(f"❌ Erreur SPARQL: {str(e)}")
+            st.code(query_text, language="sparql")
 
 # Footer
 st.sidebar.markdown("---")
-st.sidebar.markdown("""
-**📚 Technologies :**
-- RDFLib
-- Streamlit
-- Plotly
-- SPARQL 1.1
-
-**🔗 Données :**
-- Format RDF/Turtle
-- Ontologie OWL personnalisée
-- Données sémantiques liées
-""")
-
-if st.sidebar.button("🔄 Rafraîchir les données"):
-    st.cache_resource.clear()
-    st.rerun()
+if len(g) > 0:
+    st.sidebar.markdown(f"**Triplets RDF:** {len(g)}")
+else:
+    st.sidebar.markdown("**KG non chargé**")
