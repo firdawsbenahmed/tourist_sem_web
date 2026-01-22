@@ -112,7 +112,7 @@ et:Restaurant_british_pub a et:Restaurant ;
     et:locatedIn et:City_london ;
     et:longitude "-0.1278"^^xsd:float ;
     et:name "The Royal Pub"^^xsd:string ;
-    et:rating 3.8 .
+    et:rating 4.6 .
 
 et:Restaurant_french_brasserie a et:Restaurant ;
     et:cuisineType "Française"^^xsd:string ;
@@ -120,7 +120,7 @@ et:Restaurant_french_brasserie a et:Restaurant ;
     et:locatedIn et:City_paris ;
     et:longitude "2.3522"^^xsd:float ;
     et:name "La Brasserie"^^xsd:string ;
-    et:rating 4.0 .
+    et:rating 3.8 .
 
 et:Restaurant_italian_rome a et:Restaurant ;
     et:cuisineType "Italienne"^^xsd:string ;
@@ -128,7 +128,7 @@ et:Restaurant_italian_rome a et:Restaurant ;
     et:locatedIn et:City_rome ;
     et:longitude "12.4964"^^xsd:float ;
     et:name "Trattoria Italiana"^^xsd:string ;
-    et:rating 4.5 .
+    et:rating 3.7 .
 
 et:Restaurant_japanese_tokyo a et:Restaurant ;
     et:cuisineType "Japonaise"^^xsd:string ;
@@ -136,7 +136,7 @@ et:Restaurant_japanese_tokyo a et:Restaurant ;
     et:locatedIn et:City_tokyo ;
     et:longitude "139.6503"^^xsd:float ;
     et:name "Sushi Master"^^xsd:string ;
-    et:rating 4.0 .
+    et:rating 4.9 .
 
 et:Restaurant_spanish_tapas a et:Restaurant ;
     et:cuisineType "Espagnole"^^xsd:string ;
@@ -144,7 +144,7 @@ et:Restaurant_spanish_tapas a et:Restaurant ;
     et:locatedIn et:City_barcelona ;
     et:longitude "2.1734"^^xsd:float ;
     et:name "Bar de Tapas"^^xsd:string ;
-    et:rating 4.2 .
+    et:rating 3.8 .
 
 et:Site_british a et:Museum ;
     et:description "Site touristique incontournable : British Museum"^^xsd:string ;
@@ -154,7 +154,7 @@ et:Site_british a et:Museum ;
     et:longitude "-0.127"^^xsd:float ;
     et:name "British Museum"^^xsd:string ;
     et:openingHours "10:00-17:00"^^xsd:string ;
-    et:rating 4.7 .
+    et:rating 4.6 .
 
 et:Site_colosseum a et:Monument ;
     et:description "Site touristique incontournable : Colisée"^^xsd:string ;
@@ -164,7 +164,7 @@ et:Site_colosseum a et:Monument ;
     et:longitude "12.4922"^^xsd:float ;
     et:name "Colisée"^^xsd:string ;
     et:openingHours "8:30-19:00"^^xsd:string ;
-    et:rating 4.1 .
+    et:rating 4.3 .
 
 et:Site_disney a et:TouristicSite ;
     et:description "Site touristique incontournable : Disneyland Paris"^^xsd:string ;
@@ -174,7 +174,7 @@ et:Site_disney a et:TouristicSite ;
     et:longitude "2.7816"^^xsd:float ;
     et:name "Disneyland Paris"^^xsd:string ;
     et:openingHours "10:00-23:00"^^xsd:string ;
-    et:rating 4.6 .
+    et:rating 4.8 .
 
 et:Site_eiffel a et:Monument ;
     et:description "Site touristique incontournable : Tour Eiffel"^^xsd:string ;
@@ -184,7 +184,7 @@ et:Site_eiffel a et:Monument ;
     et:longitude "2.2945"^^xsd:float ;
     et:name "Tour Eiffel"^^xsd:string ;
     et:openingHours "9:00-23:00"^^xsd:string ;
-    et:rating 4.1 .
+    et:rating 4.6 .
 
 et:Site_louvre a et:Museum ;
     et:description "Site touristique incontournable : Musée du Louvre"^^xsd:string ;
@@ -194,7 +194,7 @@ et:Site_louvre a et:Museum ;
     et:longitude "2.3376"^^xsd:float ;
     et:name "Musée du Louvre"^^xsd:string ;
     et:openingHours "9:00-18:00"^^xsd:string ;
-    et:rating 5.0 .
+    et:rating 4.6 .
 
 et:Site_met a et:Museum ;
     et:description "Site touristique incontournable : Metropolitan Museum"^^xsd:string ;
@@ -204,7 +204,7 @@ et:Site_met a et:Museum ;
     et:longitude "-73.9632"^^xsd:float ;
     et:name "Metropolitan Museum"^^xsd:string ;
     et:openingHours "10:00-17:30"^^xsd:string ;
-    et:rating 4.8 .
+    et:rating 4.9 .
 
 et:Site_montmartre a et:TouristicSite ;
     et:description "Site touristique incontournable : Montmartre"^^xsd:string ;
@@ -214,7 +214,7 @@ et:Site_montmartre a et:TouristicSite ;
     et:longitude "2.3431"^^xsd:float ;
     et:name "Montmartre"^^xsd:string ;
     et:openingHours "24/7"^^xsd:string ;
-    et:rating 4.2 .
+    et:rating 4.0 .
 
 et:Site_sagrada a et:Monument ;
     et:description "Site touristique incontournable : Sagrada Familia"^^xsd:string ;
@@ -224,7 +224,7 @@ et:Site_sagrada a et:Monument ;
     et:longitude "2.1744"^^xsd:float ;
     et:name "Sagrada Familia"^^xsd:string ;
     et:openingHours "9:00-20:00"^^xsd:string ;
-    et:rating 4.7 .
+    et:rating 4.2 .
 
 et:Site_vatican a et:Museum ;
     et:description "Site touristique incontournable : Musées du Vatican"^^xsd:string ;
@@ -234,7 +234,7 @@ et:Site_vatican a et:Museum ;
     et:longitude "12.4533"^^xsd:float ;
     et:name "Musées du Vatican"^^xsd:string ;
     et:openingHours "9:00-18:00"^^xsd:string ;
-    et:rating 4.6 .
+    et:rating 4.8 .
 
 et:capacity a owl:DatatypeProperty ;
     rdfs:domain et:Accommodation ;
