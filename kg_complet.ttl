@@ -1,0 +1,416 @@
+@prefix et: <http://www.example.org/etourism#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+et:City_marseille a et:City ;
+    et:description "Visitez la magnifique ville de Marseille"^^xsd:string ;
+    et:latitude "43.2965"^^xsd:float ;
+    et:locatedIn et:Country_france ;
+    et:longitude "5.3698"^^xsd:float ;
+    et:name "Marseille"^^xsd:string .
+
+et:Country_germany a et:Country ;
+    et:description "Le beau pays de Allemagne"^^xsd:string ;
+    et:name "Allemagne"^^xsd:string ;
+    foaf:based_near "Berlin"^^xsd:string .
+
+et:Hotel_eiffel_hotel a et:Hotel ;
+    et:capacity 80 ;
+    et:description "Hôtel de luxe : Hôtel Eiffel Tower"^^xsd:string ;
+    et:latitude "48.8584"^^xsd:float ;
+    et:locatedIn et:City_paris ;
+    et:longitude "2.2941"^^xsd:float ;
+    et:name "Hôtel Eiffel Tower"^^xsd:string ;
+    et:pricePerNight 220.0 ;
+    et:rating 4.8 .
+
+et:Hotel_london_hotel a et:Hotel ;
+    et:capacity 90 ;
+    et:description "Hôtel de luxe : London Royal Hotel"^^xsd:string ;
+    et:latitude "51.5074"^^xsd:float ;
+    et:locatedIn et:City_london ;
+    et:longitude "-0.1276"^^xsd:float ;
+    et:name "London Royal Hotel"^^xsd:string ;
+    et:pricePerNight 200.0 ;
+    et:rating 4.6 .
+
+et:Hotel_louvre_hotel a et:Hotel ;
+    et:capacity 120 ;
+    et:description "Hôtel de luxe : Hôtel du Louvre"^^xsd:string ;
+    et:latitude "48.8625"^^xsd:float ;
+    et:locatedIn et:City_paris ;
+    et:longitude "2.3353"^^xsd:float ;
+    et:name "Hôtel du Louvre"^^xsd:string ;
+    et:pricePerNight 180.0 ;
+    et:rating 4.5 .
+
+et:Hotel_lyon_hotel a et:Hotel ;
+    et:capacity 60 ;
+    et:description "Hôtel de luxe : Hôtel Lyon Centre"^^xsd:string ;
+    et:latitude "45.764"^^xsd:float ;
+    et:locatedIn et:City_lyon ;
+    et:longitude "4.8357"^^xsd:float ;
+    et:name "Hôtel Lyon Centre"^^xsd:string ;
+    et:pricePerNight 120.0 ;
+    et:rating 4.2 .
+
+et:Hotel_madrid_hotel a et:Hotel ;
+    et:capacity 100 ;
+    et:description "Hôtel de luxe : Gran Hotel Madrid"^^xsd:string ;
+    et:latitude "40.4168"^^xsd:float ;
+    et:locatedIn et:City_madrid ;
+    et:longitude "-3.7035"^^xsd:float ;
+    et:name "Gran Hotel Madrid"^^xsd:string ;
+    et:pricePerNight 150.0 ;
+    et:rating 4.4 .
+
+et:Hotel_ny_hotel a et:Hotel ;
+    et:capacity 200 ;
+    et:description "Hôtel de luxe : New York Plaza"^^xsd:string ;
+    et:latitude "40.7589"^^xsd:float ;
+    et:locatedIn et:City_newyork ;
+    et:longitude "-73.9851"^^xsd:float ;
+    et:name "New York Plaza"^^xsd:string ;
+    et:pricePerNight 300.0 ;
+    et:rating 4.7 .
+
+et:Hotel_ritz a et:Hotel ;
+    et:capacity 150 ;
+    et:description "Hôtel de luxe : Hôtel Ritz Paris"^^xsd:string ;
+    et:latitude "48.8686"^^xsd:float ;
+    et:locatedIn et:City_paris ;
+    et:longitude "2.3297"^^xsd:float ;
+    et:name "Hôtel Ritz Paris"^^xsd:string ;
+    et:pricePerNight 450.0 ;
+    et:rating 4.9 .
+
+et:Hotel_rome_hotel a et:Hotel ;
+    et:capacity 70 ;
+    et:description "Hôtel de luxe : Hotel Colosseum View"^^xsd:string ;
+    et:latitude "41.8902"^^xsd:float ;
+    et:locatedIn et:City_rome ;
+    et:longitude "12.4915"^^xsd:float ;
+    et:name "Hotel Colosseum View"^^xsd:string ;
+    et:pricePerNight 130.0 ;
+    et:rating 4.3 .
+
+et:Hotel_tokyo_hotel a et:Hotel ;
+    et:capacity 120 ;
+    et:description "Hôtel de luxe : Tokyo Imperial"^^xsd:string ;
+    et:latitude "35.6762"^^xsd:float ;
+    et:locatedIn et:City_tokyo ;
+    et:longitude "139.6505"^^xsd:float ;
+    et:name "Tokyo Imperial"^^xsd:string ;
+    et:pricePerNight 250.0 ;
+    et:rating 4.5 .
+
+et:Restaurant_british_pub a et:Restaurant ;
+    et:cuisineType "Anglaise"^^xsd:string ;
+    et:latitude "51.5074"^^xsd:float ;
+    et:locatedIn et:City_london ;
+    et:longitude "-0.1278"^^xsd:float ;
+    et:name "The Royal Pub"^^xsd:string ;
+    et:rating 3.8 .
+
+et:Restaurant_french_brasserie a et:Restaurant ;
+    et:cuisineType "Française"^^xsd:string ;
+    et:latitude "48.8566"^^xsd:float ;
+    et:locatedIn et:City_paris ;
+    et:longitude "2.3522"^^xsd:float ;
+    et:name "La Brasserie"^^xsd:string ;
+    et:rating 4.0 .
+
+et:Restaurant_italian_rome a et:Restaurant ;
+    et:cuisineType "Italienne"^^xsd:string ;
+    et:latitude "41.9028"^^xsd:float ;
+    et:locatedIn et:City_rome ;
+    et:longitude "12.4964"^^xsd:float ;
+    et:name "Trattoria Italiana"^^xsd:string ;
+    et:rating 4.5 .
+
+et:Restaurant_japanese_tokyo a et:Restaurant ;
+    et:cuisineType "Japonaise"^^xsd:string ;
+    et:latitude "35.6762"^^xsd:float ;
+    et:locatedIn et:City_tokyo ;
+    et:longitude "139.6503"^^xsd:float ;
+    et:name "Sushi Master"^^xsd:string ;
+    et:rating 4.0 .
+
+et:Restaurant_spanish_tapas a et:Restaurant ;
+    et:cuisineType "Espagnole"^^xsd:string ;
+    et:latitude "41.3851"^^xsd:float ;
+    et:locatedIn et:City_barcelona ;
+    et:longitude "2.1734"^^xsd:float ;
+    et:name "Bar de Tapas"^^xsd:string ;
+    et:rating 4.2 .
+
+et:Site_british a et:Museum ;
+    et:description "Site touristique incontournable : British Museum"^^xsd:string ;
+    et:entranceFee 0.0 ;
+    et:latitude "51.5194"^^xsd:float ;
+    et:locatedIn et:City_london ;
+    et:longitude "-0.127"^^xsd:float ;
+    et:name "British Museum"^^xsd:string ;
+    et:openingHours "10:00-17:00"^^xsd:string ;
+    et:rating 4.7 .
+
+et:Site_colosseum a et:Monument ;
+    et:description "Site touristique incontournable : Colisée"^^xsd:string ;
+    et:entranceFee 16.0 ;
+    et:latitude "41.8902"^^xsd:float ;
+    et:locatedIn et:City_rome ;
+    et:longitude "12.4922"^^xsd:float ;
+    et:name "Colisée"^^xsd:string ;
+    et:openingHours "8:30-19:00"^^xsd:string ;
+    et:rating 4.1 .
+
+et:Site_disney a et:TouristicSite ;
+    et:description "Site touristique incontournable : Disneyland Paris"^^xsd:string ;
+    et:entranceFee 89.0 ;
+    et:latitude "48.8674"^^xsd:float ;
+    et:locatedIn et:City_paris ;
+    et:longitude "2.7816"^^xsd:float ;
+    et:name "Disneyland Paris"^^xsd:string ;
+    et:openingHours "10:00-23:00"^^xsd:string ;
+    et:rating 4.6 .
+
+et:Site_eiffel a et:Monument ;
+    et:description "Site touristique incontournable : Tour Eiffel"^^xsd:string ;
+    et:entranceFee 25.0 ;
+    et:latitude "48.8584"^^xsd:float ;
+    et:locatedIn et:City_paris ;
+    et:longitude "2.2945"^^xsd:float ;
+    et:name "Tour Eiffel"^^xsd:string ;
+    et:openingHours "9:00-23:00"^^xsd:string ;
+    et:rating 4.1 .
+
+et:Site_louvre a et:Museum ;
+    et:description "Site touristique incontournable : Musée du Louvre"^^xsd:string ;
+    et:entranceFee 17.0 ;
+    et:latitude "48.8606"^^xsd:float ;
+    et:locatedIn et:City_paris ;
+    et:longitude "2.3376"^^xsd:float ;
+    et:name "Musée du Louvre"^^xsd:string ;
+    et:openingHours "9:00-18:00"^^xsd:string ;
+    et:rating 5.0 .
+
+et:Site_met a et:Museum ;
+    et:description "Site touristique incontournable : Metropolitan Museum"^^xsd:string ;
+    et:entranceFee 25.0 ;
+    et:latitude "40.7794"^^xsd:float ;
+    et:locatedIn et:City_newyork ;
+    et:longitude "-73.9632"^^xsd:float ;
+    et:name "Metropolitan Museum"^^xsd:string ;
+    et:openingHours "10:00-17:30"^^xsd:string ;
+    et:rating 4.8 .
+
+et:Site_montmartre a et:TouristicSite ;
+    et:description "Site touristique incontournable : Montmartre"^^xsd:string ;
+    et:entranceFee 0.0 ;
+    et:latitude "48.8867"^^xsd:float ;
+    et:locatedIn et:City_paris ;
+    et:longitude "2.3431"^^xsd:float ;
+    et:name "Montmartre"^^xsd:string ;
+    et:openingHours "24/7"^^xsd:string ;
+    et:rating 4.2 .
+
+et:Site_sagrada a et:Monument ;
+    et:description "Site touristique incontournable : Sagrada Familia"^^xsd:string ;
+    et:entranceFee 26.0 ;
+    et:latitude "41.4036"^^xsd:float ;
+    et:locatedIn et:City_barcelona ;
+    et:longitude "2.1744"^^xsd:float ;
+    et:name "Sagrada Familia"^^xsd:string ;
+    et:openingHours "9:00-20:00"^^xsd:string ;
+    et:rating 4.7 .
+
+et:Site_vatican a et:Museum ;
+    et:description "Site touristique incontournable : Musées du Vatican"^^xsd:string ;
+    et:entranceFee 17.0 ;
+    et:latitude "41.9062"^^xsd:float ;
+    et:locatedIn et:City_rome ;
+    et:longitude "12.4533"^^xsd:float ;
+    et:name "Musées du Vatican"^^xsd:string ;
+    et:openingHours "9:00-18:00"^^xsd:string ;
+    et:rating 4.6 .
+
+et:capacity a owl:DatatypeProperty ;
+    rdfs:domain et:Accommodation ;
+    rdfs:range xsd:integer .
+
+et:cuisineType a owl:DatatypeProperty ;
+    rdfs:domain et:Restaurant ;
+    rdfs:range xsd:string .
+
+et:description a owl:DatatypeProperty ;
+    rdfs:domain et:Place ;
+    rdfs:range xsd:string .
+
+et:entranceFee a owl:DatatypeProperty ;
+    rdfs:domain et:TouristicSite ;
+    rdfs:range xsd:decimal .
+
+et:eventDate a owl:DatatypeProperty ;
+    rdfs:domain et:Event ;
+    rdfs:range xsd:date .
+
+et:hasTransport a owl:ObjectProperty ;
+    rdfs:domain et:Place ;
+    rdfs:range et:Transport .
+
+et:latitude a owl:DatatypeProperty ;
+    rdfs:domain et:Place ;
+    rdfs:range xsd:float .
+
+et:locatedIn a owl:ObjectProperty ;
+    rdfs:domain et:Place ;
+    rdfs:range et:Place .
+
+et:longitude a owl:DatatypeProperty ;
+    rdfs:domain et:Place ;
+    rdfs:range xsd:float .
+
+et:name a owl:DatatypeProperty ;
+    rdfs:domain et:Place ;
+    rdfs:range xsd:string .
+
+et:nearTo a owl:ObjectProperty ;
+    rdfs:domain et:Place ;
+    rdfs:range et:Place .
+
+et:openingHours a owl:DatatypeProperty ;
+    rdfs:domain et:TouristicSite ;
+    rdfs:range xsd:string .
+
+et:pricePerNight a owl:DatatypeProperty ;
+    rdfs:domain et:Accommodation ;
+    rdfs:range xsd:decimal .
+
+et:rating a owl:DatatypeProperty ;
+    rdfs:domain et:Place ;
+    rdfs:range xsd:decimal .
+
+et:transportType a owl:DatatypeProperty ;
+    rdfs:domain et:Transport ;
+    rdfs:range xsd:string .
+
+et:City_lyon a et:City ;
+    et:description "Visitez la magnifique ville de Lyon"^^xsd:string ;
+    et:latitude "45.764"^^xsd:float ;
+    et:locatedIn et:Country_france ;
+    et:longitude "4.8357"^^xsd:float ;
+    et:name "Lyon"^^xsd:string .
+
+et:City_madrid a et:City ;
+    et:description "Visitez la magnifique ville de Madrid"^^xsd:string ;
+    et:latitude "40.4168"^^xsd:float ;
+    et:locatedIn et:Country_spain ;
+    et:longitude "-3.7038"^^xsd:float ;
+    et:name "Madrid"^^xsd:string .
+
+et:Country_italy a et:Country ;
+    et:description "Le beau pays de Italie"^^xsd:string ;
+    et:name "Italie"^^xsd:string ;
+    foaf:based_near "Rome"^^xsd:string .
+
+et:Country_japan a et:Country ;
+    et:description "Le beau pays de Japon"^^xsd:string ;
+    et:name "Japon"^^xsd:string ;
+    foaf:based_near "Tokyo"^^xsd:string .
+
+et:Country_uk a et:Country ;
+    et:description "Le beau pays de Royaume-Uni"^^xsd:string ;
+    et:name "Royaume-Uni"^^xsd:string ;
+    foaf:based_near "Londres"^^xsd:string .
+
+et:Country_usa a et:Country ;
+    et:description "Le beau pays de USA"^^xsd:string ;
+    et:name "USA"^^xsd:string ;
+    foaf:based_near "Washington"^^xsd:string .
+
+et:Event a owl:Class ;
+    rdfs:subClassOf et:Place .
+
+et:City_barcelona a et:City ;
+    et:description "Visitez la magnifique ville de Barcelone"^^xsd:string ;
+    et:latitude "41.3851"^^xsd:float ;
+    et:locatedIn et:Country_spain ;
+    et:longitude "2.1734"^^xsd:float ;
+    et:name "Barcelone"^^xsd:string .
+
+et:City_newyork a et:City ;
+    et:description "Visitez la magnifique ville de New York"^^xsd:string ;
+    et:latitude "40.7128"^^xsd:float ;
+    et:locatedIn et:Country_usa ;
+    et:longitude "-74.006"^^xsd:float ;
+    et:name "New York"^^xsd:string .
+
+et:City_tokyo a et:City ;
+    et:description "Visitez la magnifique ville de Tokyo"^^xsd:string ;
+    et:latitude "35.6762"^^xsd:float ;
+    et:locatedIn et:Country_japan ;
+    et:longitude "139.6503"^^xsd:float ;
+    et:name "Tokyo"^^xsd:string .
+
+et:Country_spain a et:Country ;
+    et:description "Le beau pays de Espagne"^^xsd:string ;
+    et:name "Espagne"^^xsd:string ;
+    foaf:based_near "Madrid"^^xsd:string .
+
+et:Transport a owl:Class ;
+    rdfs:subClassOf et:Place .
+
+et:Accommodation a owl:Class ;
+    rdfs:subClassOf et:Place .
+
+et:City_london a et:City ;
+    et:description "Visitez la magnifique ville de Londres"^^xsd:string ;
+    et:latitude "51.5074"^^xsd:float ;
+    et:locatedIn et:Country_uk ;
+    et:longitude "-0.1278"^^xsd:float ;
+    et:name "Londres"^^xsd:string .
+
+et:Country_france a et:Country ;
+    et:description "Le beau pays de France"^^xsd:string ;
+    et:name "France"^^xsd:string ;
+    foaf:based_near "Paris"^^xsd:string .
+
+et:Monument a owl:Class ;
+    rdfs:subClassOf et:TouristicSite .
+
+et:City_rome a et:City ;
+    et:description "Visitez la magnifique ville de Rome"^^xsd:string ;
+    et:latitude "41.9028"^^xsd:float ;
+    et:locatedIn et:Country_italy ;
+    et:longitude "12.4964"^^xsd:float ;
+    et:name "Rome"^^xsd:string .
+
+et:Museum a owl:Class ;
+    rdfs:subClassOf et:TouristicSite .
+
+et:Restaurant a owl:Class ;
+    rdfs:subClassOf et:Place .
+
+et:TouristicSite a owl:Class ;
+    rdfs:subClassOf et:Place .
+
+et:Country a owl:Class ;
+    rdfs:subClassOf et:Place .
+
+et:City_paris a et:City ;
+    et:description "Visitez la magnifique ville de Paris"^^xsd:string ;
+    et:latitude "48.8566"^^xsd:float ;
+    et:locatedIn et:Country_france ;
+    et:longitude "2.3522"^^xsd:float ;
+    et:name "Paris"^^xsd:string .
+
+et:City a owl:Class ;
+    rdfs:subClassOf et:Place .
+
+et:Hotel a owl:Class ;
+    rdfs:subClassOf et:Accommodation .
+
+et:Place a owl:Class .
+
